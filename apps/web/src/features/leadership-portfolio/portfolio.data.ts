@@ -5,6 +5,7 @@ export const portfolio = {
       'I bring together people, architecture and AI to transform how enterprise software is built, governed and delivered.',
     contact:
       'Open to conversations around engineering leadership, enterprise AI transformation, architecture and strategic technology opportunities.',
+    resume: '/Alfred_Paul_2026_27.pdf',
     email: 'mailto:alfred.v.paul@gmail.com',
     linkedin: 'https://www.linkedin.com/in/alfred-paul-56438454/',
     github: 'https://github.com/ALFRED-LUCIFER',

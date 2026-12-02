@@ -4,7 +4,6 @@ import { TESTIMONIALS } from '../testimonials/data/testimonials.data'
 import { DeliveryBlueprint } from './DeliveryBlueprint'
 import { portfolio } from './portfolio.data'
 import { articlePath } from './article-pages'
-import publicResume from '../../assets/Alfred_Paul_2026.pdf'
 import './portfolio.css'
 
 const {
@@ -246,7 +245,7 @@ export function PortfolioPage() {
             </button>
             <a
               className="button compact"
-              href={publicResume}
+              href={profile.resume}
               target="_blank"
               rel="noopener"
             >
@@ -575,7 +574,7 @@ export function PortfolioPage() {
             </a>
             <a
               className="button"
-              href={publicResume}
+              href={profile.resume}
               target="_blank"
               rel="noopener"
             >
