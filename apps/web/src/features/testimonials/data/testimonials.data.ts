@@ -17,7 +17,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Soumitra Mukherjee',
     position: 'Head of Software Engineering | Agile Leader | Scrum Master',
     company: 'LinkedIn',
-    relationship: 'Former Manager (13+ years)',
+    relationship: 'Former Manager · Current General Manager (13+ years)',
     content:
       'Alfred is a standout engineering leader who blends deep technical expertise with a strong sense of responsibility and team-centric leadership. Over the span of more than 13 years, he has grown from a software developer into a trusted full stack team leader known for his ability to deliver high-impact solutions while promoting a culture of collaboration and accountability.',
     fullContent:
