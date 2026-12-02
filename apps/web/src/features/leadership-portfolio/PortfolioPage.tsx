@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CERTIFICATIONS } from '../certifications/data/certifications.data'
+import { CERTIFICATIONS, type Certification } from '../certifications/data/certifications.data'
 import { TESTIMONIALS } from '../testimonials/data/testimonials.data'
 import { DeliveryBlueprint } from './DeliveryBlueprint'
 import { portfolio } from './portfolio.data'
@@ -65,7 +65,22 @@ const searchEntries = [
     summary: entry.summary,
   })),
 ]
-const featuredCredentials = [
+const featuredCredentials: Array<
+  Pick<Certification, 'title' | 'issuer' | 'year'> &
+    Partial<Pick<Certification, 'badge' | 'verifyUrl'>>
+> = [
+  {
+    title: 'Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)',
+    issuer: 'Microsoft',
+    year: 'November 2026',
+    badge: '/images/microsoft-certified-associate-badge.svg',
+  },
+  {
+    title: CERTIFICATIONS[1].title,
+    issuer: CERTIFICATIONS[1].issuer,
+    year: 'April 2026',
+    badge: CERTIFICATIONS[1].badge,
+  },
   {
     ...CERTIFICATIONS[4],
     issuer: 'Coursera · Google',
@@ -488,27 +503,31 @@ export function PortfolioPage() {
                 {featuredCredentials.map(
                   ({ title, issuer, year, badge, verifyUrl }) => (
                     <article className="card credential" key={title}>
-                      <img
-                        src={badge}
-                        loading="lazy"
-                        alt=""
-                        width="52"
-                        height="52"
-                      />
+                      {badge && (
+                        <img
+                          src={badge}
+                          loading="lazy"
+                          alt=""
+                          width="52"
+                          height="52"
+                        />
+                      )}
                       <p className="label">
                         {issuer}
                         {year ? ' · ' + year : ''}
                       </p>
                       <h3>{title}</h3>
-                      <a
-                        className="text-link"
-                        href={verifyUrl}
-                        target="_blank"
-                        rel="noopener"
-                        aria-label={'View credential: ' + title}
-                      >
-                        View credential
-                      </a>
+                      {verifyUrl && (
+                        <a
+                          className="text-link"
+                          href={verifyUrl}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label={'View credential: ' + title}
+                        >
+                          View credential
+                        </a>
+                      )}
                     </article>
                   ),
                 )}
