@@ -146,7 +146,7 @@ h3 a:hover,
   white-space: nowrap;
 }
 .brand img {
-  width: 55px;
+  width: 74px;
   height: auto;
 }
 .brand small {
@@ -832,7 +832,7 @@ dialog input {
     width: calc(100% - 30px);
   }
   .brand img {
-    width: 43px;
+    width: 54px;
   }
   .brand small {
     font-size: 0.58rem;
@@ -899,6 +899,32 @@ dialog input {
   .card,
   .case-card {
     padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-stages button {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .case-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+  .case-card:focus-within {
+    transform: translateY(-3px);
+  }
+  @media (hover: hover) {
+    .case-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+.case-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px #40352014;
+}
+@media (hover: hover) {
+  .case-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 18px #40352014;
   }
 }
 @media (prefers-reduced-motion: reduce) {

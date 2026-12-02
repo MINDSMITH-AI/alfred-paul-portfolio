@@ -74,12 +74,15 @@ const featuredCredentials: Array<
     issuer: 'Microsoft',
     year: 'November 2026',
     badge: '/images/microsoft-certified-associate-badge.svg',
+    verifyUrl:
+      'https://learn.microsoft.com/api/credentials/share/en-us/AlfredPaul-9725/E7AC448BDB863806?sharingId=9E9FB7700C134DB8',
   },
   {
     title: CERTIFICATIONS[1].title,
     issuer: CERTIFICATIONS[1].issuer,
     year: 'April 2026',
     badge: CERTIFICATIONS[1].badge,
+    verifyUrl: CERTIFICATIONS[1].verifyUrl,
   },
   {
     ...CERTIFICATIONS[4],
@@ -272,32 +275,30 @@ export function PortfolioPage() {
 
       <main id="main">
         <DeliveryBlueprint>
-          <div className="hero-copy">
-            <p className="eyebrow">{profile.brand}</p>
-            <h1 id="hero-title">
-              Alfred <span>Paul</span>
-            </h1>
-            <p className="hero-role">{profile.role}</p>
-            <p className="hero-statement">{profile.statement}</p>
-            <p className="hero-intro">{profile.intro}</p>
-            <div className="actions">
-              <a href="#case-studies" className="button primary">
-                View case studies
-              </a>
-              <a href="#workflow" className="button">
-                Explore the workflow
-              </a>
-            </div>
-            <dl className="hero-credentials">
-              {impact.map(({ value, label }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
+          <p className="eyebrow">{profile.brand}</p>
+          <h1 id="hero-title">
+            Alfred <span>Paul</span>
+          </h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-statement">{profile.statement}</p>
+          <p className="hero-intro">{profile.intro}</p>
+          <div className="actions">
+            <a href="#case-studies" className="button primary">
+              View case studies
+            </a>
+            <a href="#workflow" className="button">
+              Explore the workflow
+            </a>
           </div>
-        </DeliveryBlueprint>
+          <dl className="hero-credentials">
+            {impact.map(({ value, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+      </DeliveryBlueprint>
 
         <section
           className="section"

@@ -27,7 +27,7 @@ export const CERTIFICATIONS: Certification[] = [
     description: 'Enterprise AI adoption, transformation strategy, and responsible AI practices',
     badge: '/images/ai-transformation-leader.png',
     verifyUrl:
-      'https://learn.microsoft.com/en-us/users/alfredpaul-9725/credentials/e4d292ae9edd022b',
+      'https://learn.microsoft.com/api/credentials/share/en-us/AlfredPaul-9725/85529A24F9D98EA1?sharingId=9E9FB7700C134DB8',
   },
   {
     title: 'Professional Scrum Master™ I (PSM I)',

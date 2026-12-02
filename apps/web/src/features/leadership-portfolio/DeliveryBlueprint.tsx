@@ -1,10 +1,17 @@
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { useReducedMotion } from '../../shared/hooks/useReducedMotion'
 import { drawFactory, stationPositions } from './factory'
 import { portfolio } from './portfolio.data'
 
 const { stages } = portfolio
+const heroEntrance = { opacity: 0, y: 12 }
+const stageEntrance = { opacity: 0.4, y: 4 }
+const settled = { opacity: 1, y: 0 }
+const stageTransition = { duration: 0.22, ease: 'easeOut' } as const
 
 export function DeliveryBlueprint({ children }: { children: React.ReactNode }) {
+  const reducedMotion = useReducedMotion()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -61,8 +68,24 @@ export function DeliveryBlueprint({ children }: { children: React.ReactNode }) {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="shell hero-grid">
-        {children}
-        <figure className={playing ? 'factory-map is-playing' : 'factory-map'}>
+        <motion.div
+          className="hero-copy"
+          initial={reducedMotion ? false : heroEntrance}
+          animate={settled}
+          transition={{ duration: reducedMotion ? 0 : 0.42, ease: 'easeOut' }}
+        >
+          {children}
+        </motion.div>
+        <motion.figure
+          className={playing ? 'factory-map is-playing' : 'factory-map'}
+          initial={reducedMotion ? false : heroEntrance}
+          animate={settled}
+          transition={{
+            duration: reducedMotion ? 0 : 0.5,
+            delay: reducedMotion ? 0 : 0.08,
+            ease: 'easeOut',
+          }}
+        >
           <figcaption>
             <span>Engineering delivery blueprint</span>
             <span>Interactive schematic</span>
@@ -99,7 +122,7 @@ export function DeliveryBlueprint({ children }: { children: React.ReactNode }) {
             <span>Selected stage</span>
             <span>Industrial automation inspired</span>
           </div>
-        </figure>
+        </motion.figure>
       </div>
       <div id="workflow" className="shell workflow">
         <div className="workflow-head">
@@ -137,11 +160,23 @@ export function DeliveryBlueprint({ children }: { children: React.ReactNode }) {
           <span style={{ width: (100 * (active + 1)) / stages.length + '%' }} />
         </div>
         <div className="stage-detail" aria-live="polite" aria-atomic="true">
-          <div>
+          <motion.div
+            key={stage.name}
+            initial={reducedMotion ? false : stageEntrance}
+            animate={settled}
+            transition={reducedMotion ? { duration: 0 } : stageTransition}
+          >
             <span className="label">{stage.owner}</span>
             <h3>{stage.title}</h3>
-          </div>
-          <p>{stage.description}</p>
+          </motion.div>
+          <motion.p
+            key={stage.name + '-description'}
+            initial={reducedMotion ? false : stageEntrance}
+            animate={settled}
+            transition={reducedMotion ? { duration: 0 } : stageTransition}
+          >
+            {stage.description}
+          </motion.p>
           <a
             className="text-link"
             href={
